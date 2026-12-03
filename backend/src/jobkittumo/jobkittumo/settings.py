@@ -208,12 +208,13 @@ else:
 raw_origins = os.getenv("CORS_ALLOWED_ORIGINS", "http://localhost:5173")
 
 CORS_ALLOWED_ORIGINS = [
-    origin.strip() for origin in raw_origins.split(",") if origin.strip()
+    origin.strip().rstrip("/") for origin in raw_origins.split(",") if origin.strip()
 ]
 
-
 CSRF_TRUSTED_ORIGINS = [
-    o.strip() for o in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",") if o.strip()
+    o.strip().rstrip("/")
+    for o in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",")
+    if o.strip()
 ]
 
 # Turn on only after HTTPS works (certbot done), or you'll lock yourself out
