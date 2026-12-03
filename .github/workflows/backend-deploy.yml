@@ -18,6 +18,17 @@ jobs:
     defaults:
       run:
         working-directory: backend/src/jobkittumo
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s
+          --health-timeout 5s --health-retries 10
+
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,11 +36,12 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python manage.py test
         env:
-          SECRET_KEY: test
-          DB_NAME: x
-          DB_USER: x
-          DB_PASSWORD: x
-          DB_HOST: x
+          DJANGO_SECRET_KEY: test
+          DB_USER: postgres
+          DB_PASSWORD: postgres
+          DB_HOST: localhost
+          DB_NAME: postgres
+          DB_SSLMODE: disable
 
   deploy:
     needs: test
